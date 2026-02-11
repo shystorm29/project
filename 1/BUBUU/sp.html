@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    /* SHAKE ANIMATION */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-15px); }
+      50% { transform: translateX(15px); }
+      75% { transform: translateX(-8px); }
+    }
+    .shake { animation: shake 0.5s infinite; }
+    
+    /* SPACESHIP MESSAGE BOX */
+    .spaceship-message {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(0,0,0,0.8);
+      color: #ffcc00;
+      padding: 15px;
+      border: 1px solid #ffcc00;
+      border-radius: 10px;
+      max-width: 300px;
+      font-family: Arial;
+      z-index: 1000;
+    }
+    #startMission {
+      background: #ff6600;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      margin-top: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- Simple spaceship for testing -->
+  <div style="position:fixed; bottom:100px; left:50%; transform:translateX(-50%)">
+    <img src="https://cdn-icons-png.flaticon.com/512/3212/3212567.png" width="80px" id="spaceship">
+  </div>
+  
+  <!-- Message container -->
+  <div class="spaceship-message" id="messageBox"></div>
+
+  <script>
+    // ===== PHASE 1: DISTURBANCE ===== //
+    function triggerDisturbance() {
+      const spaceship = document.getElementById('spaceship');
+      const messageBox = document.getElementById('messageBox');
+      
+      // 1. Add shake effects
+      document.body.classList.add('shake');
+      spaceship.style.animation = 'shake 0.8s infinite';
+      
+      // 2. Type warning message
+      typeMessage("⚠️ ALERT! Cosmic interference detected!\n\n" +
+                 "Mission: Shoot all cakes & gifts before they hit you.\n" +
+                 "Failure: 1 collision = mission restart.\n" +
+                 "Survival Time: 30-120 seconds.", () => {
+        // 3. Add Start Mission button
+        messageBox.innerHTML += '<br><button id="startMission">START MISSION</button>';
+        document.getElementById('startMission').onclick = function() {
+          alert("Mission started! (Phase 2 would run here)");
+        };
+      });
+
+      // Stop shaking after 3 seconds
+      setTimeout(() => {
+        document.body.classList.remove('shake');
+        spaceship.style.animation = '';
+      }, 3000);
+    }
+
+    // Typing effect function
+    function typeMessage(text, callback) {
+      let i = 0;
+      messageBox.innerHTML = '';
+      const typing = setInterval(() => {
+        if (i < text.length) {
+          messageBox.innerHTML += text.charAt(i);
+          i++;
+        } else {
+          clearInterval(typing);
+          if (callback) callback();
+        }
+      }, 30);
+    }
+
+    // Start Phase 1 automatically for testing
+    window.onload = triggerDisturbance;
+  </script>
+</body>
+</html>

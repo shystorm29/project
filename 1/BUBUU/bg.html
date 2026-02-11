@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Letter Video Mask</title>
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: sans-serif;
+    }
+
+    .vashu {
+      display: flex;
+      gap: 2vw;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-wrapper {
+      position: relative;
+      width: 15vw;
+      height: 22vw;
+      font-size: 20vw;
+      font-weight: 900;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-stroke: 1px #bfa754;
+      overflow: hidden;
+    }
+
+    .letter-wrapper video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .letter-H {
+      background-image: url("photu/1.jpg");
+      background-size: cover;
+      background-position: center;
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+  </style>
+</head>
+<body>
+  <div class="vashu">
+    <div class="letter-wrapper">
+      <video src="viduu/bg.mp4" autoplay muted loop playsinline></video>
+      V
+    </div>
+    <div class="letter-wrapper">
+      <video src="viduu/bg.mp4" autoplay muted loop playsinline></video>
+      A
+    </div>
+    <div class="letter-wrapper">
+      <video src="viduu/bg.mp4" autoplay muted loop playsinline></video>
+      S
+    </div>
+    <div class="letter-wrapper letter-H">H</div>
+    <div class="letter-wrapper">
+      <video src="viduu/bg.mp4" autoplay muted loop playsinline></video>
+      U
+    </div>
+  </div>
+</body>
+</html>
